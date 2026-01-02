@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <table></table>
+    <script>
+        const table = document.querySelector('table');
+        const array = [];
+            for (let i = 0; i < 5; i++) {
+                const row = document.createElement('tr');
+                for (let j = 0; j < 5; j++) {
+                    const num = Math.floor(Math.random() * 75);
+                    if (!array.includes(num)) {
+                        array.push(num);
+                    } else {
+                        j--;
+                        continue;
+                    }
+                    const cell = document.createElement('td');
+                    cell.textContent = `${num}`;
+                    row.appendChild(cell);
+                }
+                table.appendChild(row);
+            }
+    </script>
+</body>
+</html>
